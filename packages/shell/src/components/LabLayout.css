@@ -100,21 +100,41 @@ body {
   box-shadow: 0 1px 2px rgba(9, 9, 11, 0.08);
 }
 
-.demo-shell-badges {
+.demo-shell-actions {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
-.demo-shell-badge {
-  font-size: 11px;
-  font-weight: 500;
-  color: #52525b;
-  padding: 3px 8px;
-  border-radius: 999px;
+.demo-shell-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #18181b;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
   background: #ffffff;
-  border: 1px solid rgba(9, 9, 11, 0.08);
+  border: 1px solid rgba(9, 9, 11, 0.14);
+  transition: all 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.demo-shell-link:hover {
+  border-color: rgba(9, 9, 11, 0.3);
+  background: #f4f4f5;
+}
+
+.demo-shell-link.primary {
+  background: #18181b;
+  color: #ffffff;
+  border-color: #18181b;
+}
+
+.demo-shell-link.primary:hover {
+  background: #27272a;
 }
 
 .demo-shell-main {
@@ -128,9 +148,6 @@ body {
 @media (max-width: 760px) {
   .demo-shell-header-inner {
     padding: 10px 12px;
-  }
-  .demo-shell-badges {
-    display: none;
   }
   .demo-shell-main {
     padding: 12px 12px 24px;

@@ -1,21 +1,25 @@
-import { Link } from '@modern-js/runtime/router';
 import type { ReactNode } from 'react';
 import './LabLayout.css';
-
-interface LabTab {
-  label: string;
-  href: string;
-  active: boolean;
-}
 
 interface LabLayoutProps {
   section?: string;
   title: string;
-  tabs?: LabTab[];
+  consumerOrigin?: string;
   children: ReactNode;
 }
 
-export function LabLayout({ title, tabs = [], children }: LabLayoutProps) {
+export function LabLayout({
+  title,
+  consumerOrigin,
+  children,
+}: LabLayoutProps) {
+  const renderOrigin =
+    consumerOrigin ||
+    process.env.MF_LAB_CONSUMER ||
+    'https://app-federation-consumer.vercel.app';
+  const ssrUrl = new URL('/weather/overview', renderOrigin).toString();
+  const csrUrl = new URL('/weather/overview?csr=true', renderOrigin).toString();
+
   return (
     <div className="demo-shell">
       <header className="demo-shell-header">
@@ -27,25 +31,23 @@ export function LabLayout({ title, tabs = [], children }: LabLayoutProps) {
             <span className="demo-shell-subtitle">{title}</span>
           </div>
 
-          {tabs.length > 0 && (
-            <nav className="demo-shell-tabs" aria-label="Console views">
-              {tabs.map(tab => (
-                <Link
-                  key={tab.href}
-                  to={tab.href}
-                  className={
-                    tab.active ? 'demo-shell-tab active' : 'demo-shell-tab'
-                  }
-                >
-                  {tab.label}
-                </Link>
-              ))}
-            </nav>
-          )}
-
-          <div className="demo-shell-badges">
-            <span className="demo-shell-badge">Cloudflare Workers + KV</span>
-            <span className="demo-shell-badge">Vercel SSR Host</span>
+          <div className="demo-shell-actions">
+            <a
+              className="demo-shell-link primary"
+              href={ssrUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              打开页面渲染端 (SSR) ↗
+            </a>
+            <a
+              className="demo-shell-link"
+              href={csrUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              CSR 模式 ↗
+            </a>
           </div>
         </div>
       </header>

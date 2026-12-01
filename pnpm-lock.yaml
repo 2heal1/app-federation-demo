@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@rspack/core': npm:@rspack-canary/core@2.3.4-canary-24cae013-20261120083057
+
 importers:
 
   .: {}
@@ -346,11 +349,17 @@ packages:
     peerDependencies:
       postcss: ^8.4
 
+  '@emnapi/core@2.0.0-beta.3':
+    resolution: {integrity: sha512-KA+gOBtbifRATmUa/Gpf5C2B2EJ0r4brHUT3XSgACeHREcuiObXH56xd+B3fFsEFbUT04VBEe6MuZiCtMp0tQg==}
+
   '@emnapi/core@2.0.0-beta.4':
     resolution: {integrity: sha512-AhU/vMMXtGgLCrWsL3PjZGSpCWXlGETabnyyB2pBUd6h7AMy2toffJO2T7yXOYXtw8FyD6dYK/5b3u5eRK3yhw==}
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
+
+  '@emnapi/runtime@2.0.0-beta.3':
+    resolution: {integrity: sha512-ayb/PyyLzpwRyFVxeC0uoEHu59QlB1iWGcGsOpXQcaB/Dc+uGfBmNmpCHp3HmTT0t8lSsMmg3j7+tdJW/TlHjQ==}
 
   '@emnapi/runtime@2.0.0-beta.4':
     resolution: {integrity: sha512-UKxc3beuftD67T1mPCVf0mnwRKOBsq9XrhLCDGGQKsbG9jx6osvGyjIbJm9DsucyUtFSMTV2ZxsjiuTMjEqWkA==}
@@ -1287,6 +1296,90 @@ packages:
       '@rsbuild/core': ^1.0.0 || ^2.0.0
     peerDependenciesMeta:
       '@rsbuild/core':
+        optional: true
+
+  '@rspack-canary/binding-darwin-arm64@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-DyGqDqqPre3MYvIhDm7GsYkc2JxYWKQHMYbSW3mK97+HMHKydPGrbs9/CUG/HPcH6MFlZaHZXLUJJliKHmkIZw==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@rspack-canary/binding-darwin-x64@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-Xb3jLskkP/R14xb3VT6WOuH5nomPpepc4pwXkABe4HKtGjrtmhKe3vH+1tT+UC3M//EhQFyjsdL8A+NvwZfAGQ==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@rspack-canary/binding-linux-arm64-gnu@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-R/OxDq5PUzT8ikVvs6Z5UJMpjY/A6gcy/a1qIGRbpe8tpV3URby6Vy7xQf7PglIzgIzxYlUuwfeRyNChMHdk4w==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@rspack-canary/binding-linux-arm64-musl@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-DbNlrQ5kKao5rwdvhV9srE9chRBE+Gu3WyU/MGAi9OOrCpJXOk37AqwOc3BO/AzVS5DeoZ/yNA1j0lyOSrsCvw==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@rspack-canary/binding-linux-ppc64-gnu@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-qegE5xWTrC6i7A6GK0mGEPy1obdgbl+Zz1R1kzimrVXXyWt3P4MQkAsuTrDXzOZ7UZxMt3jEtxUUfotAsmMoyA==}
+    cpu: [ppc64]
+    os: [linux]
+
+  '@rspack-canary/binding-linux-riscv64-gnu@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-o3W7WbiX8iRpVTeBxMVsSStTextMR1K94Gfhr0LN4Tp+JIYA8tTPVdJ+gYvsGl/6vCo/1BBbtgyqGtUN62lHCg==}
+    cpu: [riscv64]
+    os: [linux]
+
+  '@rspack-canary/binding-linux-riscv64-musl@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-Bs9Kzp166m+JNdCIZLSV8OL5e6lbK55ILYUr8DLiMkGkWXRle6wbov10l/OQiy7eaoJ2AvX4R5q1/zOMGx9jxA==}
+    cpu: [riscv64]
+    os: [linux]
+
+  '@rspack-canary/binding-linux-s390x-gnu@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-SneR292wqBR6V32whAOpke9840d4igJeQmqqsxYe8VRRj8mK8xJ2/R/13wT0fpEYerJwMne48q6TmKZo2v5rug==}
+    cpu: [s390x]
+    os: [linux]
+
+  '@rspack-canary/binding-linux-x64-gnu@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-vKKCbBsmHF2FbAY8z7KO7i8+3MtiIKK64RbnxttH0LaHAakPqtXv1crFvhoxgpPfMmWxJt8ot95sAWAW0s3UKA==}
+    cpu: [x64]
+    os: [linux]
+
+  '@rspack-canary/binding-linux-x64-musl@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-vhtIK+iJLDN1WmJvpiQ0Y0j90DzsD+NfvYZ30p5YUi32Yy6vPkUodyh8MkUEkhvx4bVY8Vv00dYph79wlbF7uw==}
+    cpu: [x64]
+    os: [linux]
+
+  '@rspack-canary/binding-wasm32-wasi@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-CajbLAYyDFmBV7PhTvnPJgG3oau8iROgImwAe0oH6/Y8Zfdok1sR8K6dvUqbxpm4iJ6h+c520pz2xpLGghLFng==}
+    cpu: [wasm32]
+
+  '@rspack-canary/binding-win32-arm64-msvc@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-ar3FRQit/7EAYn3ZUAHw3tXsU7WLjoUUVuUqDiGvA+7AF69SNIEmKuWEnROh/8u/DsnZwB72zw5nZ13SUbGXiQ==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@rspack-canary/binding-win32-ia32-msvc@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-AUK177g8yM2T+YSIvKlUK7Hv7mM62BUyT6kPT/fc3Q0/ClGCQO/GKDVmg8X+3sXJhTJvrOepIUQM9+r5RzHubw==}
+    cpu: [ia32]
+    os: [win32]
+
+  '@rspack-canary/binding-win32-x64-msvc@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-+xAsy3UhQL7yuyvoOniCsBOuYpJybgNW69EeVh3MuT/ew4qSueLrTSyitJ4U7w7RQvI9XOiW2YhKLLxItO9FQA==}
+    cpu: [x64]
+    os: [win32]
+
+  '@rspack-canary/binding@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-sg8C5QRm62nUmSjxfPoZjpLh6kmvNSfa8Nedc3ZS5o3Vpiwe9k0b4+/0LLOO9uDMJegxD6os0mmsd4THgSZogg==}
+
+  '@rspack-canary/core@2.3.4-canary-24cae013-20261120083057':
+    resolution: {integrity: sha512-aKFl1FgzSIw9tfYARffcC+C85TBVhJAVI7PWQy73rY1x6CbZDXTit0bvjNO3OHGNsP+NPQkVeuQH8Az7157sUA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    peerDependencies:
+      '@module-federation/runtime-tools': ^0.24.1 || ^2.0.0
+      '@swc/helpers': ^0.5.23
+    peerDependenciesMeta:
+      '@module-federation/runtime-tools':
+        optional: true
+      '@swc/helpers':
         optional: true
 
   '@rspack/binding-darwin-arm64@2.3.5':
@@ -4075,6 +4168,12 @@ snapshots:
     dependencies:
       postcss: 8.5.34
 
+  '@emnapi/core@2.0.0-beta.3':
+    dependencies:
+      '@emnapi/wasi-threads': 2.2.0
+      tslib: 2.9.1
+    optional: true
+
   '@emnapi/core@2.0.0-beta.4':
     dependencies:
       '@emnapi/wasi-threads': 2.2.0
@@ -4082,6 +4181,11 @@ snapshots:
     optional: true
 
   '@emnapi/runtime@1.11.3':
+    dependencies:
+      tslib: 2.9.1
+    optional: true
+
+  '@emnapi/runtime@2.0.0-beta.3':
     dependencies:
       tslib: 2.9.1
     optional: true
@@ -5226,6 +5330,13 @@ snapshots:
       '@module-federation/runtime': 0.0.0-feat-enhanced-runtime-unification-20261124090002
       '@module-federation/sdk': 0.0.0-feat-enhanced-runtime-unification-20261124090002
 
+  '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)':
+    dependencies:
+      '@emnapi/core': 2.0.0-beta.3
+      '@emnapi/runtime': 2.0.0-beta.3
+      '@tybys/wasm-util': 0.10.5
+    optional: true
+
   '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@2.0.0-beta.4)(@emnapi/runtime@2.0.0-beta.4)':
     dependencies:
       '@emnapi/core': 2.0.0-beta.4
@@ -5325,7 +5436,7 @@ snapshots:
 
   '@rsbuild/core@2.3.3(@module-federation/runtime-tools@0.0.0-feat-enhanced-runtime-unification-20261124090002)(core-js@3.51.0)':
     dependencies:
-      '@rspack/core': 2.3.5(@module-federation/runtime-tools@0.0.0-feat-enhanced-runtime-unification-20261124090002)(@swc/helpers@0.5.24)
+      '@rspack/core': '@rspack-canary/core@2.3.4-canary-24cae013-20261120083057(@module-federation/runtime-tools@0.0.0-feat-enhanced-runtime-unification-20261124090002)(@swc/helpers@0.5.24)'
       '@swc/helpers': 0.5.24
     optionalDependencies:
       core-js: 3.51.0
@@ -5465,6 +5576,76 @@ snapshots:
   '@rsbuild/plugin-typed-css-modules@1.2.4(@rsbuild/core@2.3.3(core-js@3.51.0))':
     optionalDependencies:
       '@rsbuild/core': 2.3.3(@module-federation/runtime-tools@0.0.0-feat-enhanced-runtime-unification-20261124090002)(core-js@3.51.0)
+
+  '@rspack-canary/binding-darwin-arm64@2.3.4-canary-24cae013-20261120083057':
+    optional: true
+
+  '@rspack-canary/binding-darwin-x64@2.3.4-canary-24cae013-20261120083057':
+    optional: true
+
+  '@rspack-canary/binding-linux-arm64-gnu@2.3.4-canary-24cae013-20261120083057':
+    optional: true
+
+  '@rspack-canary/binding-linux-arm64-musl@2.3.4-canary-24cae013-20261120083057':
+    optional: true
+
+  '@rspack-canary/binding-linux-ppc64-gnu@2.3.4-canary-24cae013-20261120083057':
+    optional: true
+
+  '@rspack-canary/binding-linux-riscv64-gnu@2.3.4-canary-24cae013-20261120083057':
+    optional: true
+
+  '@rspack-canary/binding-linux-riscv64-musl@2.3.4-canary-24cae013-20261120083057':
+    optional: true
+
+  '@rspack-canary/binding-linux-s390x-gnu@2.3.4-canary-24cae013-20261120083057':
+    optional: true
+
+  '@rspack-canary/binding-linux-x64-gnu@2.3.4-canary-24cae013-20261120083057':
+    optional: true
+
+  '@rspack-canary/binding-linux-x64-musl@2.3.4-canary-24cae013-20261120083057':
+    optional: true
+
+  '@rspack-canary/binding-wasm32-wasi@2.3.4-canary-24cae013-20261120083057':
+    dependencies:
+      '@emnapi/core': 2.0.0-beta.3
+      '@emnapi/runtime': 2.0.0-beta.3
+      '@napi-rs/wasm-runtime': 1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
+    optional: true
+
+  '@rspack-canary/binding-win32-arm64-msvc@2.3.4-canary-24cae013-20261120083057':
+    optional: true
+
+  '@rspack-canary/binding-win32-ia32-msvc@2.3.4-canary-24cae013-20261120083057':
+    optional: true
+
+  '@rspack-canary/binding-win32-x64-msvc@2.3.4-canary-24cae013-20261120083057':
+    optional: true
+
+  '@rspack-canary/binding@2.3.4-canary-24cae013-20261120083057':
+    optionalDependencies:
+      '@rspack/binding-darwin-arm64': '@rspack-canary/binding-darwin-arm64@2.3.4-canary-24cae013-20261120083057'
+      '@rspack/binding-darwin-x64': '@rspack-canary/binding-darwin-x64@2.3.4-canary-24cae013-20261120083057'
+      '@rspack/binding-linux-arm64-gnu': '@rspack-canary/binding-linux-arm64-gnu@2.3.4-canary-24cae013-20261120083057'
+      '@rspack/binding-linux-arm64-musl': '@rspack-canary/binding-linux-arm64-musl@2.3.4-canary-24cae013-20261120083057'
+      '@rspack/binding-linux-ppc64-gnu': '@rspack-canary/binding-linux-ppc64-gnu@2.3.4-canary-24cae013-20261120083057'
+      '@rspack/binding-linux-riscv64-gnu': '@rspack-canary/binding-linux-riscv64-gnu@2.3.4-canary-24cae013-20261120083057'
+      '@rspack/binding-linux-riscv64-musl': '@rspack-canary/binding-linux-riscv64-musl@2.3.4-canary-24cae013-20261120083057'
+      '@rspack/binding-linux-s390x-gnu': '@rspack-canary/binding-linux-s390x-gnu@2.3.4-canary-24cae013-20261120083057'
+      '@rspack/binding-linux-x64-gnu': '@rspack-canary/binding-linux-x64-gnu@2.3.4-canary-24cae013-20261120083057'
+      '@rspack/binding-linux-x64-musl': '@rspack-canary/binding-linux-x64-musl@2.3.4-canary-24cae013-20261120083057'
+      '@rspack/binding-wasm32-wasi': '@rspack-canary/binding-wasm32-wasi@2.3.4-canary-24cae013-20261120083057'
+      '@rspack/binding-win32-arm64-msvc': '@rspack-canary/binding-win32-arm64-msvc@2.3.4-canary-24cae013-20261120083057'
+      '@rspack/binding-win32-ia32-msvc': '@rspack-canary/binding-win32-ia32-msvc@2.3.4-canary-24cae013-20261120083057'
+      '@rspack/binding-win32-x64-msvc': '@rspack-canary/binding-win32-x64-msvc@2.3.4-canary-24cae013-20261120083057'
+
+  '@rspack-canary/core@2.3.4-canary-24cae013-20261120083057(@module-federation/runtime-tools@0.0.0-feat-enhanced-runtime-unification-20261124090002)(@swc/helpers@0.5.24)':
+    dependencies:
+      '@rspack/binding': '@rspack-canary/binding@2.3.4-canary-24cae013-20261120083057'
+    optionalDependencies:
+      '@module-federation/runtime-tools': 0.0.0-feat-enhanced-runtime-unification-20261124090002
+      '@swc/helpers': 0.5.24
 
   '@rspack/binding-darwin-arm64@2.3.5':
     optional: true

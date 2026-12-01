@@ -197,32 +197,76 @@ export default function ConsumerLayout() {
               Home
             </Link>
             <Link
-              to="/products"
-              style={navLinkStyle(location.pathname.startsWith('/products'))}
+              to={`/air${location.search}`}
+              style={navLinkStyle(location.pathname.startsWith('/air'))}
             >
-              Producer B (/products)
+              Air Quality (/air)
             </Link>
             <Link
-              to="/weather/overview"
+              to={`/weather/overview${location.search}`}
               style={navLinkStyle(
                 location.pathname.startsWith('/weather') &&
                   !location.pathname.includes('/wind'),
               )}
             >
-              Producer A (/weather/overview)
+              Weather Portal (/weather/overview)
             </Link>
             <Link
-              to="/weather/wind"
+              to={`/weather/wind${location.search}`}
               style={navLinkStyle(location.pathname === '/weather/wind')}
             >
-              Nested A→C (/weather/wind)
+              Nested Wind (/weather/wind)
             </Link>
             <Link
-              to="/weather/wind/gusts"
+              to={`/weather/wind/gusts${location.search}`}
               style={navLinkStyle(location.pathname === '/weather/wind/gusts')}
             >
-              Leaf (/weather/wind/gusts)
+              Gusts (/weather/wind/gusts)
             </Link>
+            <span
+              style={{
+                display: 'inline-flex',
+                borderRadius: '8px',
+                border: '1px solid rgba(15,23,42,0.14)',
+                overflow: 'hidden',
+                background: '#f1f5f9',
+              }}
+            >
+              <a
+                href={location.pathname}
+                style={{
+                  padding: '5px 9px',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  background: !new URLSearchParams(location.search).get('csr')
+                    ? '#0f172a'
+                    : 'transparent',
+                  color: !new URLSearchParams(location.search).get('csr')
+                    ? '#fff'
+                    : '#475569',
+                }}
+              >
+                SSR
+              </a>
+              <a
+                href={`${location.pathname}?csr=true`}
+                style={{
+                  padding: '5px 9px',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  background: new URLSearchParams(location.search).get('csr')
+                    ? '#0f172a'
+                    : 'transparent',
+                  color: new URLSearchParams(location.search).get('csr')
+                    ? '#fff'
+                    : '#475569',
+                }}
+              >
+                CSR
+              </a>
+            </span>
             <button
               type="button"
               disabled={busy}
@@ -241,6 +285,26 @@ export default function ConsumerLayout() {
             >
               {busy ? 'Checking…' : 'Re-discover'}
             </button>
+            <a
+              href={
+                process.env.MF_LAB_API ||
+                'https://app-federation-demo.hanric-zhang.workers.dev'
+              }
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                padding: '5px 10px',
+                borderRadius: '8px',
+                fontSize: '12px',
+                fontWeight: 600,
+                textDecoration: 'none',
+                background: '#fff',
+                color: '#18181b',
+                border: '1px solid rgba(15,23,42,0.16)',
+              }}
+            >
+              部署控制台 ↗
+            </a>
           </nav>
         </header>
       )}
