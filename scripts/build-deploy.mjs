@@ -133,6 +133,32 @@ run('pnpm', ['--filter', '@demo/consumer', 'run', 'deploy'], {
   },
 });
 
+// Workaround for Modern.js canary `modern deploy` emitting absolute build-machine
+// paths for server plugins in `.vercel/output/functions/index.func/index.js`.
+const vercelEntryPath = path.join(
+  rootDir,
+  'packages',
+  'consumer',
+  '.vercel',
+  'output',
+  'functions',
+  'index.func',
+  'index.js',
+);
+if (fs.existsSync(vercelEntryPath)) {
+  const original = fs.readFileSync(vercelEntryPath, 'utf8');
+  const rewritten = original.replace(
+    /require\((['"])\/[^'"]*\/node_modules\/([^'"]+)\1\)/g,
+    "require('./node_modules/$2')",
+  );
+  if (rewritten !== original) {
+    fs.writeFileSync(vercelEntryPath, rewritten, 'utf8');
+    console.log(
+      '✓ Rewrote absolute server plugin require() paths in Vercel function entry',
+    );
+  }
+}
+
 console.log('\n✅ Production artifacts ready:');
 console.log(`   - Cloudflare Worker + Assets : ${publicDir}`);
 console.log(
