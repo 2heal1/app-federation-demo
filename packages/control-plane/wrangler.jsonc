@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "app-federation-demo",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/_lab/*",
+      "/remotes/*",
+      "/bridge-weather",
+      "/bridge-data",
+      "/bridge-data/*"
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "DEPLOYMENTS_KV",
+      "id": "39a28734f8c941df9d6b77f0d40b404a"
+    }
+  ],
+  "vars": {
+    "CONSUMER_ORIGIN": "https://app-federation-consumer.vercel.app"
+  }
+}

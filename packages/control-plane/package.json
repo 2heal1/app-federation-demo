@@ -1,0 +1,19 @@
+{
+  "name": "@demo/control-plane",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 4306",
+    "deploy": "wrangler deploy",
+    "deploy:dry-run": "wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@module-federation/sdk": "0.0.0-feat-mf-deployment-sdk-20261201055247"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.169.1"
+  }
+}

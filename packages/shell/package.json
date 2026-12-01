@@ -1,0 +1,22 @@
+{
+  "name": "@demo/shell",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "modern dev",
+    "build": "modern build"
+  },
+  "dependencies": {
+    "@modern-js/runtime": "0.0.0-canary-20261201051401",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@modern-js/app-tools": "0.0.0-canary-20261201051401",
+    "@modern-js/tsconfig": "0.0.0-canary-20261201051401",
+    "@types/node": "^22",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.8.3"
+  }
+}
