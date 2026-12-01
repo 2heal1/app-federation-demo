@@ -5,6 +5,7 @@ import {
   type DeploymentSnapshot,
   type Manifest,
 } from '@module-federation/sdk';
+import { BUILD_ID } from './build-id';
 
 interface Env {
   ASSETS: Fetcher;
@@ -74,6 +75,7 @@ interface DiscoveryLogEntry {
 
 interface PersistedState {
   version: 1;
+  buildId?: string;
   origin: string;
   configs: {
     portal: PortalPlatformConfig;
@@ -359,8 +361,29 @@ async function loadOrInitState(
   if (raw) {
     try {
       const parsed = JSON.parse(raw) as PersistedState;
-      if (parsed?.version === 1 && parsed.origin === origin && parsed.snapshots?.portal) {
-        return parsed;
+      if (
+        parsed?.version === 1 &&
+        parsed.origin === origin &&
+        parsed.snapshots?.portal
+      ) {
+        if (parsed.buildId === BUILD_ID) {
+          return parsed;
+        }
+        // New remote artifacts were deployed: preserve saved configs and recompute snapshots
+        // against the newly built mf-manifest.json files so chunk hashes never go stale.
+        try {
+          const refreshed: PersistedState = {
+            version: 1,
+            buildId: BUILD_ID,
+            origin,
+            configs: parsed.configs,
+            snapshots: await recomputeAllSnapshots(parsed.configs, origin, env),
+          };
+          await env.DEPLOYMENTS_KV.put(KV_STATE_KEY, JSON.stringify(refreshed));
+          return refreshed;
+        } catch {
+          // Fall through to default re-initialization if a saved external URL is unreachable.
+        }
       }
     } catch {
       // Fall through to clean re-initialization.
@@ -371,6 +394,7 @@ async function loadOrInitState(
   const snapshots = await recomputeAllSnapshots(configs, origin, env);
   const initial: PersistedState = {
     version: 1,
+    buildId: BUILD_ID,
     origin,
     configs,
     snapshots,
@@ -510,6 +534,16 @@ export default {
     // Serve federated remote static assets with permissive CORS headers.
     if (url.pathname.startsWith('/remotes/')) {
       const assetRes = await env.ASSETS.fetch(request);
+      const contentType = assetRes.headers.get('content-type') || '';
+      const expectsNonHtml = /\.(?:js|mjs|cjs|css|json|svg|png|jpg|webp|woff2?)$/i.test(
+        url.pathname,
+      );
+      if (expectsNonHtml && contentType.includes('text/html')) {
+        return new Response('Remote asset not found', {
+          status: 404,
+          headers: { ...CORS_HEADERS, 'content-type': 'text/plain; charset=utf-8' },
+        });
+      }
       const headers = new Headers(assetRes.headers);
       for (const [k, v] of Object.entries(CORS_HEADERS)) {
         headers.set(k, v);
@@ -525,6 +559,14 @@ export default {
     }
 
     // Sample weather data APIs for remote data loaders (SSR + CSR).
+    if (url.pathname === '/weather') {
+      return jsonResponse({
+        temperature: 26,
+        condition: 'Partly cloudy',
+        source: 'Cloudflare Worker Edge API',
+        requestId: Date.now(),
+      });
+    }
     if (url.pathname === '/bridge-weather') {
       return handleBridgeWeather(url);
     }
@@ -587,6 +629,7 @@ export default {
           discoveryLogs.length = 0;
           const next: PersistedState = {
             version: 1,
+            buildId: BUILD_ID,
             origin,
             configs,
             snapshots,
