@@ -813,6 +813,7 @@ export function ApplicationsWorkbench() {
   );
   const [addressPath, setAddressPath] = useState('/air');
   const [currentConsumerPath, setCurrentConsumerPath] = useState('/air');
+  const [renderMode, setRenderMode] = useState<'ssr' | 'csr'>('ssr');
   const [iframeSrc, setIframeSrc] = useState(
     () => `${defaultConsumerOrigin()}/air`,
   );
@@ -905,20 +906,38 @@ export function ApplicationsWorkbench() {
     return () => window.removeEventListener('message', onMessage);
   }, []);
 
-  const buildConsumerUrl = (pathname: string) => {
+  const buildConsumerUrl = (
+    pathname: string,
+    mode: 'ssr' | 'csr' = renderMode,
+  ) => {
     const clean = pathname.startsWith('/') ? pathname : `/${pathname}`;
-    return new URL(clean, consumerOrigin).toString();
+    const url = new URL(clean, consumerOrigin);
+    if (mode === 'csr') {
+      url.searchParams.set('csr', 'true');
+    } else {
+      url.searchParams.delete('csr');
+    }
+    return url.toString();
   };
 
-  const hardLoadConsumer = (pathname: string) => {
+  const hardLoadConsumer = (
+    pathname: string,
+    mode: 'ssr' | 'csr' = renderMode,
+  ) => {
     const clean = pathname.startsWith('/') ? pathname : `/${pathname}`;
     baselineReadyRef.current = false;
     seenKeysRef.current = new Set();
     setDiffAddedKeys(new Set());
     setAddressPath(clean);
     setCurrentConsumerPath(clean);
-    setIframeSrc(buildConsumerUrl(clean));
+    setIframeSrc(buildConsumerUrl(clean, mode));
     setIframeKey(prev => prev + 1);
+  };
+
+  const switchRenderMode = (nextMode: 'ssr' | 'csr') => {
+    if (nextMode === renderMode) return;
+    setRenderMode(nextMode);
+    hardLoadConsumer(currentConsumerPath || addressPath, nextMode);
   };
 
   const csrNavigateConsumer = (pathname: string) => {
@@ -1423,6 +1442,29 @@ export function ApplicationsWorkbench() {
                     }}
                   >
                     <div
+                      className="jo-segmented"
+                      role="group"
+                      aria-label="Render mode"
+                      data-testid="consumer-render-mode"
+                    >
+                      <button
+                        type="button"
+                        data-testid="mode-ssr"
+                        className={`jo-seg-btn ${renderMode === 'ssr' ? 'active' : ''}`}
+                        onClick={() => switchRenderMode('ssr')}
+                      >
+                        SSR
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="mode-csr"
+                        className={`jo-seg-btn ${renderMode === 'csr' ? 'active' : ''}`}
+                        onClick={() => switchRenderMode('csr')}
+                      >
+                        CSR
+                      </button>
+                    </div>
+                    <div
                       className="jo-input-capsule"
                       style={{ flex: '1 1 150px', maxWidth: '240px' }}
                     >
@@ -1441,8 +1483,8 @@ export function ApplicationsWorkbench() {
                       type="button"
                       className="jo-icon-btn"
                       data-testid="consumer-ssr-go"
-                      aria-label="SSR 刷新当前路径"
-                      title="SSR 刷新当前路径"
+                      aria-label={`${renderMode.toUpperCase()} 刷新当前路径`}
+                      title={`${renderMode.toUpperCase()} 刷新当前路径`}
                       onClick={() => hardLoadConsumer(addressPath)}
                     >
                       <RefreshIcon />
