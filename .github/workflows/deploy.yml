@@ -48,6 +48,22 @@ jobs:
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           cat > packages/consumer/.vercel/project.json <<EOF
-          {"orgId":"${VERCEL_ORG_ID}","projectId":"${VERCEL_PROJECT_ID}"}
+          {"orgId":"${VERCEL_ORG_ID}","projectId":"${VERCEL_PROJECT_ID}","settings":{"framework":null,"devCommand":null,"installCommand":null,"buildCommand":null,"outputDirectory":null,"rootDirectory":null,"directoryListing":false,"nodeVersion":"22.x"}}
           EOF
-          npx --yes vercel@latest deploy --prebuilt --prod --token "${VERCEL_TOKEN}" --cwd packages/consumer
+          npx --yes vercel@latest deploy --prebuilt --prod --yes --token "${VERCEL_TOKEN}" --cwd packages/consumer
+
+      - name: Smoke test live Cloudflare & Vercel SSR endpoints
+        run: |
+          set -euo pipefail
+          echo "=== 1. Cloudflare Control Plane /_lab/deployments/state ==="
+          curl -fsS "${DEMO_CF_ORIGIN}/_lab/deployments/state" | head -c 500
+          echo ""
+          echo "=== 2. Cloudflare Remote Manifest CORS ==="
+          curl -fsSI "${DEMO_CF_ORIGIN}/remotes/provider/v1/static/mf-manifest.json" | grep -i "access-control-allow-origin"
+          echo "=== 3. Vercel Consumer Home SSR ==="
+          curl -fsS "${DEMO_VERCEL_ORIGIN}/" | grep -o "Dynamic Consumer" | head -n 1
+          echo "=== 4. Vercel Consumer Layer-1 Remote SSR (/weather/overview) ==="
+          curl -fsS "${DEMO_VERCEL_ORIGIN}/weather/overview" | grep -o "Hangzhou" | head -n 1
+          echo "=== 5. Vercel Consumer Layer-2 Nested Remote SSR (/weather/wind) ==="
+          curl -fsS "${DEMO_VERCEL_ORIGIN}/weather/wind" | grep -o "WindApplication" | head -n 1
+          echo "✅ All Cloudflare + Vercel SSR smoke checks passed!"
