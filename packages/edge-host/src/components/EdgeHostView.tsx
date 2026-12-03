@@ -20,6 +20,9 @@ const EdgePulseRemote = createModernReactRemote<{
 
 const VERCEL_ORIGIN =
   process.env.DEMO_VERCEL_ORIGIN || 'https://app-federation-consumer.vercel.app';
+const PRODUCER_ORIGIN =
+  process.env.DEMO_EDGE_PRODUCER_ORIGIN ||
+  'https://app-federation-edge-producer.hanric-zhang.workers.dev';
 
 interface BenchSample {
   id: string;
@@ -212,16 +215,56 @@ export function EdgeHostView() {
       ),
     );
 
-    // 3. Public HTTP NDJSON round-trip
-    probes.push(
-      await measureProbe(
-        'probe-http',
-        'Public HTTP Fetch (NDJSON)',
-        'Host Isolate → Producer Worker over external HTTPS',
-        `/_edge/probe?transport=http&bench=${stamp}`,
-        'blue',
-      ),
-    );
+    // 3. Direct browser HTTPS call to Edge Producer Service App (CORS NDJSON)
+    try {
+      const t0 = performance.now();
+      const res = await fetch(
+        `${PRODUCER_ORIGIN}/_modern/mf/service/EdgePulseApp`,
+        {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          cache: 'no-store',
+          body: JSON.stringify({
+            protocol: 'module-federation/bridge-ssr/producer/v1',
+            request: {
+              instanceId: 'browser-direct-probe',
+              identifierPrefix: 'direct-p-',
+              moduleName: 'edge_pulse_producer/EdgePulseApp',
+              url: `${window.location.origin}/`,
+              basename: '/',
+              props: { hostColo: layoutData.hostColo, transport: 'Direct HTTPS' },
+            },
+          }),
+        },
+      );
+      const clientMs = Math.round((performance.now() - t0) * 10) / 10;
+      const bodyText = await res.text();
+      const frames = bodyText.trim() ? bodyText.trim().split('\n').length : 0;
+      const prodColo = res.headers.get('x-edge-producer-colo') || 'EDGE';
+      const cache = (res.headers.get('x-mf-bridge-cache') || 'live').toUpperCase();
+      probes.push({
+        id: 'probe-http',
+        label: 'Direct HTTPS → Edge Producer (NDJSON)',
+        sub: 'Browser direct POST to Producer Worker over public HTTPS',
+        ttfbMs: clientMs,
+        serverMs: `${parseServerTiming(res.headers.get('server-timing'))} · ${frames} frames`,
+        colo: `Browser → ${prodColo}`,
+        cache,
+        accent: 'blue',
+      });
+    } catch (err) {
+      probes.push({
+        id: 'probe-http',
+        label: 'Direct HTTPS → Edge Producer (NDJSON)',
+        sub: 'Browser direct POST to Producer Worker over public HTTPS',
+        ttfbMs: null,
+        serverMs: '—',
+        colo: '—',
+        cache: 'ERR',
+        accent: 'blue',
+        error: err instanceof Error ? err.message : String(err),
+      });
+    }
 
     // 3. Vercel Region Node.js SSR (baseline comparison)
     try {

@@ -21,6 +21,9 @@ export default defineConfig({
   output: {
     assetPrefix: `${producerOrigin}/`,
   },
+  performance: {
+    buildCache: false,
+  },
   moduleFederation: {
     name: 'edge_pulse_producer',
     config: {
@@ -30,8 +33,8 @@ export default defineConfig({
         './EdgePulseApp': './src/exports/EdgePulseApp.tsx',
       },
       shared: {
-        react: { singleton: true, eager: true },
-        'react-dom': { singleton: true, eager: true },
+        react: { singleton: true },
+        'react-dom': { singleton: true },
       },
     },
     serviceProvider: {

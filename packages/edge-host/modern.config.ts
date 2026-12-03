@@ -50,8 +50,8 @@ export default defineConfig({
       },
       runtimePlugins: ['./src/edge-manifest-plugin.ts'],
       shared: {
-        react: { singleton: true, eager: true },
-        'react-dom': { singleton: true, eager: true },
+        react: { singleton: true },
+        'react-dom': { singleton: true },
       },
     },
   },

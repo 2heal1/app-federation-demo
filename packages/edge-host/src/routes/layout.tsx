@@ -42,30 +42,15 @@ export default function Layout() {
           </div>
 
           <div className="eh-controls">
-            <div className="eh-seg" role="group" aria-label="Transport mode">
-              <a
-                href={makeHref('binding', isCsr)}
-                className={`eh-seg-item ${!isHttp ? 'is-active' : ''}`}
-              >
-                Service Binding (0-hop)
-              </a>
-              <a
-                href={makeHref('http', isCsr)}
-                className={`eh-seg-item ${isHttp ? 'is-active' : ''}`}
-              >
-                Public HTTP
-              </a>
-            </div>
-
             <div className="eh-seg" role="group" aria-label="Render mode">
               <a
-                href={makeHref(isHttp ? 'http' : 'binding', false)}
+                href={makeHref('binding', false)}
                 className={`eh-seg-item ${!isCsr ? 'is-active' : ''}`}
               >
-                Edge SSR
+                ⚡ Edge Streaming SSR
               </a>
               <a
-                href={makeHref(isHttp ? 'http' : 'binding', true)}
+                href={makeHref('binding', true)}
                 className={`eh-seg-item ${isCsr ? 'is-active' : ''}`}
               >
                 CSR (?csr=true)
