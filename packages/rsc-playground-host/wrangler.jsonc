@@ -1,0 +1,50 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "app-federation-rsc-host",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-03",
+  "compatibility_flags": ["nodejs_als"],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "DEPLOYMENTS_KV",
+      "id": "39a28734f8c941df9d6b77f0d40b404a"
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/_control/*",
+      "/_modern/mf/service/*",
+      "/static/*",
+      "/",
+      "/cached-components"
+    ]
+  },
+  "services": [
+    {
+      "binding": "RSC_PRODUCTS_V1",
+      "service": "app-federation-rsc-products-v1"
+    },
+    {
+      "binding": "RSC_PRODUCTS_V2",
+      "service": "app-federation-rsc-products-v2"
+    },
+    {
+      "binding": "SSR_REVIEWS",
+      "service": "app-federation-ssr-reviews"
+    }
+  ],
+  "vars": {
+    "RSC_PRODUCTS_V1_ORIGIN": "https://app-federation-rsc-products-v1.hanric-zhang.workers.dev",
+    "RSC_PRODUCTS_V2_ORIGIN": "https://app-federation-rsc-products-v2.hanric-zhang.workers.dev",
+    "SSR_REVIEWS_ORIGIN": "https://app-federation-ssr-reviews.hanric-zhang.workers.dev"
+  }
+}

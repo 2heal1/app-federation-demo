@@ -1,0 +1,31 @@
+{
+  "name": "@demo/classic-mixed-host",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "modern build",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modern-js/plugin-module-federation": "file:../../vendor/modern-js-plugin-module-federation.tgz",
+    "@modern-js/runtime": "file:../../vendor/modern-js-runtime.tgz",
+    "@module-federation/bridge-react": "https://pkg.pr.new/module-federation/core/@module-federation/bridge-react@5e21103",
+    "@module-federation/enhanced": "https://pkg.pr.new/module-federation/core/@module-federation/enhanced@5e21103",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "@modern-js/app-tools": "file:../../vendor/modern-js-app-tools.tgz",
+    "@modern-js/tsconfig": "0.0.0-canary-20261201051401",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.170.0"
+  }
+}

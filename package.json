@@ -11,21 +11,30 @@
     "deploy:cf": "pnpm --filter @demo/control-plane run deploy",
     "deploy:edge-producer": "pnpm --filter @demo/edge-producer run deploy",
     "deploy:edge-host": "pnpm --filter @demo/edge-host run deploy",
+    "deploy:rsc-products-v1": "pnpm --filter @demo/rsc-products run deploy:v1",
+    "deploy:rsc-products-v2": "pnpm --filter @demo/rsc-products run deploy:v2",
+    "deploy:ssr-reviews": "pnpm --filter @demo/ssr-reviews run deploy",
+    "deploy:rsc-host": "pnpm --filter @demo/rsc-playground-host run deploy",
+    "deploy:classic-host": "pnpm --filter @demo/classic-mixed-host run deploy",
     "deploy:vercel": "vercel deploy --prebuilt --prod --cwd packages/consumer"
   },
   "pnpm": {
     "overrides": {
       "@rspack/core": "npm:@rspack-canary/core@2.3.4-canary-24cae013-20261120083057",
+      "@modern-js/utils": "file:./vendor/modern-js-utils.tgz",
       "@modern-js/plugin": "file:./vendor/modern-js-plugin.tgz",
       "@modern-js/runtime-utils": "file:./vendor/modern-js-runtime-utils.tgz",
       "@modern-js/render": "file:./vendor/modern-js-render.tgz",
+      "@modern-js/builder": "file:./vendor/modern-js-builder.tgz",
       "@modern-js/runtime": "file:./vendor/modern-js-runtime.tgz",
+      "@modern-js/app-tools": "file:./vendor/modern-js-app-tools.tgz",
       "@modern-js/plugin-module-federation": "file:./vendor/modern-js-plugin-module-federation.tgz",
-      "@module-federation/bridge-react": "https://pkg.pr.new/module-federation/core/@module-federation/bridge-react@fafec36",
-      "@module-federation/enhanced": "https://pkg.pr.new/module-federation/core/@module-federation/enhanced@fafec36",
-      "@module-federation/sdk": "https://pkg.pr.new/module-federation/core/@module-federation/sdk@fafec36",
-      "@module-federation/rsbuild-plugin": "https://pkg.pr.new/module-federation/core/@module-federation/rsbuild-plugin@fafec36",
-      "@module-federation/node": "https://pkg.pr.new/module-federation/core/@module-federation/node@fafec36"
+      "@module-federation/bridge-react": "https://pkg.pr.new/module-federation/core/@module-federation/bridge-react@5e21103",
+      "@module-federation/enhanced": "https://pkg.pr.new/module-federation/core/@module-federation/enhanced@5e21103",
+      "@module-federation/sdk": "https://pkg.pr.new/module-federation/core/@module-federation/sdk@5e21103",
+      "@module-federation/rsbuild-plugin": "https://pkg.pr.new/module-federation/core/@module-federation/rsbuild-plugin@5e21103",
+      "@module-federation/node": "https://pkg.pr.new/module-federation/core/@module-federation/node@5e21103",
+      "@module-federation/runtime-tools": "https://pkg.pr.new/module-federation/core/@module-federation/runtime-tools@5e21103"
     },
     "onlyBuiltDependencies": [
       "@swc/core",
