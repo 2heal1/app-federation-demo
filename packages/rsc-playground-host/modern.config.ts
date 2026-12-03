@@ -29,8 +29,13 @@ export default defineConfig({
   },
   server: {
     port: 4334,
-    ssr: false,
-    rsc: true,
+    ssr: { mode: 'stream' },
+    rsc: {
+      environments: {
+        server: 'workerSSR',
+        client: 'client',
+      },
+    } as any,
   },
   deploy: {
     worker: {
