@@ -62,7 +62,9 @@ export default defineConfig({
       runtimePlugins: ['./src/edge-manifest-plugin.ts'],
       shared: {
         react: { singleton: true },
+        'react/jsx-runtime': { singleton: true },
         'react-dom': { singleton: true },
+        'react-dom/client': { singleton: true },
       },
     },
   },
