@@ -29,7 +29,7 @@
       "@modern-js/runtime": "file:./vendor/modern-js-runtime.tgz",
       "@modern-js/app-tools": "file:./vendor/modern-js-app-tools.tgz",
       "@modern-js/plugin-module-federation": "file:./vendor/modern-js-plugin-module-federation.tgz",
-      "@module-federation/bridge-react": "https://pkg.pr.new/module-federation/core/@module-federation/bridge-react@5e21103",
+      "@module-federation/bridge-react": "file:./vendor/mf-bridge-react.tgz",
       "@module-federation/enhanced": "https://pkg.pr.new/module-federation/core/@module-federation/enhanced@5e21103",
       "@module-federation/sdk": "https://pkg.pr.new/module-federation/core/@module-federation/sdk@5e21103",
       "@module-federation/rsbuild-plugin": "https://pkg.pr.new/module-federation/core/@module-federation/rsbuild-plugin@5e21103",
