@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "app-federation-edge-host",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-03",
+  "compatibility_flags": ["nodejs_als"],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/_edge/*",
+      "/_modern/mf/service/*",
+      "/static/*",
+      "/",
+      "/nodes/*"
+    ]
+  },
+  "services": [
+    {
+      "binding": "EDGE_PRODUCER_SERVICE",
+      "service": "app-federation-edge-producer"
+    }
+  ],
+  "vars": {
+    "EDGE_PRODUCER_ORIGIN": "https://app-federation-edge-producer.hanric-zhang.workers.dev"
+  }
+}

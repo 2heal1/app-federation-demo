@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DEMO_CF_ORIGIN: https://app-federation-demo.hanric-zhang.workers.dev
+      DEMO_EDGE_PRODUCER_ORIGIN: https://app-federation-edge-producer.hanric-zhang.workers.dev
+      DEMO_EDGE_HOST_ORIGIN: https://app-federation-edge-host.hanric-zhang.workers.dev
       DEMO_VERCEL_ORIGIN: https://app-federation-consumer.vercel.app
 
     steps:
@@ -32,7 +34,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build Cloudflare & Vercel artifacts
+      - name: Build Cloudflare, Edge Workers & Vercel artifacts
         run: pnpm build:deploy
 
       - name: Deploy Control Plane + Remotes to Cloudflare Workers
@@ -40,6 +42,18 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: pnpm --filter @demo/control-plane run deploy
+
+      - name: Deploy Edge Service Producer Worker to Cloudflare Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm --filter @demo/edge-producer run deploy
+
+      - name: Deploy Edge SSR Host Worker (Service Binding) to Cloudflare Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm --filter @demo/edge-host run deploy
 
       - name: Deploy Dynamic Consumer (SSR) to Vercel
         env:
@@ -52,7 +66,7 @@ jobs:
           EOF
           npx --yes vercel@latest deploy --prebuilt --prod --yes --token "${VERCEL_TOKEN}" --cwd packages/consumer
 
-      - name: Smoke test live Cloudflare & Vercel SSR endpoints
+      - name: Smoke test live Cloudflare Edge Workers & Vercel SSR endpoints
         run: |
           set -euo pipefail
           echo "=== 1. Cloudflare Control Plane /_lab/deployments/state ==="
@@ -60,10 +74,18 @@ jobs:
           echo ""
           echo "=== 2. Cloudflare Remote Manifest CORS ==="
           curl -fsSI "${DEMO_CF_ORIGIN}/remotes/provider/v1/static/mf-manifest.json" | grep -i "access-control-allow-origin"
-          echo "=== 3. Vercel Consumer Home SSR ==="
+          echo "=== 3. Edge Producer Manifest & CORS ==="
+          curl -fsSI "${DEMO_EDGE_PRODUCER_ORIGIN}/mf-manifest.json" | grep -i "access-control-allow-origin"
+          echo "=== 4. Edge Host Worker SSR (0-hop Service Binding) ==="
+          curl -fsSD - "${DEMO_EDGE_HOST_ORIGIN}/" | tee /tmp/edge-host.out | head -n 30
+          grep -q "Edge Pulse" /tmp/edge-host.out
+          grep -qi "server-timing:" /tmp/edge-host.out
+          echo "=== 5. Edge Host Worker Deep-Link SSR (/nodes/HKG) ==="
+          curl -fsS "${DEMO_EDGE_HOST_ORIGIN}/nodes/HKG" | grep -q "Hong Kong"
+          echo "=== 6. Vercel Consumer Home SSR ==="
           curl -fsS "${DEMO_VERCEL_ORIGIN}/" | grep -o "Dynamic Consumer" | head -n 1
-          echo "=== 4. Vercel Consumer Layer-1 Remote SSR (/weather/overview) ==="
+          echo "=== 7. Vercel Consumer Layer-1 Remote SSR (/weather/overview) ==="
           curl -fsS "${DEMO_VERCEL_ORIGIN}/weather/overview" | grep -o "Hangzhou" | head -n 1
-          echo "=== 5. Vercel Consumer Layer-2 Nested Remote SSR (/weather/wind) ==="
+          echo "=== 8. Vercel Consumer Layer-2 Nested Remote SSR (/weather/wind) ==="
           curl -fsS "${DEMO_VERCEL_ORIGIN}/weather/wind" | grep -o "WindApplication" | head -n 1
-          echo "✅ All Cloudflare + Vercel SSR smoke checks passed!"
+          echo "✅ All Cloudflare Edge Workers + Vercel SSR smoke checks passed!"

@@ -34,11 +34,19 @@ export function LabLayout({
           <div className="demo-shell-actions">
             <a
               className="demo-shell-link primary"
+              href="https://app-federation-edge-host.hanric-zhang.workers.dev"
+              target="_blank"
+              rel="noreferrer"
+            >
+              ⚡ Edge Worker SSR (CF) ↗
+            </a>
+            <a
+              className="demo-shell-link"
               href={ssrUrl}
               target="_blank"
               rel="noreferrer"
             >
-              打开页面渲染端 (SSR) ↗
+              Vercel Node SSR ↗
             </a>
             <a
               className="demo-shell-link"

@@ -9,11 +9,23 @@
     "dev": "node scripts/dev.mjs",
     "build:deploy": "node scripts/build-deploy.mjs",
     "deploy:cf": "pnpm --filter @demo/control-plane run deploy",
+    "deploy:edge-producer": "pnpm --filter @demo/edge-producer run deploy",
+    "deploy:edge-host": "pnpm --filter @demo/edge-host run deploy",
     "deploy:vercel": "vercel deploy --prebuilt --prod --cwd packages/consumer"
   },
   "pnpm": {
     "overrides": {
-      "@rspack/core": "npm:@rspack-canary/core@2.3.4-canary-24cae013-20261120083057"
+      "@rspack/core": "npm:@rspack-canary/core@2.3.4-canary-24cae013-20261120083057",
+      "@modern-js/plugin": "file:./vendor/modern-js-plugin.tgz",
+      "@modern-js/runtime-utils": "file:./vendor/modern-js-runtime-utils.tgz",
+      "@modern-js/render": "file:./vendor/modern-js-render.tgz",
+      "@modern-js/runtime": "file:./vendor/modern-js-runtime.tgz",
+      "@modern-js/plugin-module-federation": "file:./vendor/modern-js-plugin-module-federation.tgz",
+      "@module-federation/bridge-react": "https://pkg.pr.new/module-federation/core/@module-federation/bridge-react@fafec36",
+      "@module-federation/enhanced": "https://pkg.pr.new/module-federation/core/@module-federation/enhanced@fafec36",
+      "@module-federation/sdk": "https://pkg.pr.new/module-federation/core/@module-federation/sdk@fafec36",
+      "@module-federation/rsbuild-plugin": "https://pkg.pr.new/module-federation/core/@module-federation/rsbuild-plugin@fafec36",
+      "@module-federation/node": "https://pkg.pr.new/module-federation/core/@module-federation/node@fafec36"
     },
     "onlyBuiltDependencies": [
       "@swc/core",

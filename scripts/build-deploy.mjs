@@ -17,6 +17,16 @@ const vercelOrigin = (
   'https://app-federation-consumer.vercel.app'
 ).replace(/\/+$/, '');
 
+const edgeProducerOrigin = (
+  process.env.DEMO_EDGE_PRODUCER_ORIGIN ||
+  'https://app-federation-edge-producer.hanric-zhang.workers.dev'
+).replace(/\/+$/, '');
+
+const edgeHostOrigin = (
+  process.env.DEMO_EDGE_HOST_ORIGIN ||
+  'https://app-federation-edge-host.hanric-zhang.workers.dev'
+).replace(/\/+$/, '');
+
 function run(cmd, args, opts = {}) {
   console.log(`\n▶ ${cmd} ${args.join(' ')}`);
   const res = spawnSync(cmd, args, {
@@ -179,8 +189,49 @@ if (fs.existsSync(vercelEntryPath)) {
   }
 }
 
+// 6. Build Dual Cloudflare Edge Service App Workers (Producer + Host)
+const writeEdgeAssetsIgnore = distDir => {
+  fs.writeFileSync(
+    path.join(distDir, '.assetsignore'),
+    'bundles/\nworker/\n**/*.map\n',
+    'utf8',
+  );
+};
+
+// Clear rspack persistent cache before fresh production build so mf-scopes codegen always runs.
+fs.rmSync(
+  path.join(rootDir, 'packages', 'edge-producer', 'node_modules', '.cache'),
+  { recursive: true, force: true },
+);
+fs.rmSync(
+  path.join(rootDir, 'packages', 'edge-producer', 'node_modules', '.modern-js'),
+  { recursive: true, force: true },
+);
+
+run('pnpm', ['--filter', '@demo/edge-producer', 'build'], {
+  env: {
+    DEMO_EDGE_PRODUCER_ORIGIN: edgeProducerOrigin,
+  },
+});
+writeEdgeAssetsIgnore(path.join(rootDir, 'packages', 'edge-producer', 'dist'));
+
+run('pnpm', ['--filter', '@demo/edge-host', 'build'], {
+  env: {
+    DEMO_EDGE_PRODUCER_ORIGIN: edgeProducerOrigin,
+    DEMO_CF_ORIGIN: cfOrigin,
+    DEMO_VERCEL_ORIGIN: vercelOrigin,
+  },
+});
+writeEdgeAssetsIgnore(path.join(rootDir, 'packages', 'edge-host', 'dist'));
+
 console.log('\n✅ Production artifacts ready:');
 console.log(`   - Cloudflare Worker + Assets : ${publicDir}`);
+console.log(
+  `   - Cloudflare Edge Producer   : ${path.join(rootDir, 'packages', 'edge-producer', 'dist', 'worker', 'mf-service-provider.js')} (${edgeProducerOrigin})`,
+);
+console.log(
+  `   - Cloudflare Edge Host       : ${path.join(rootDir, 'packages', 'edge-host', 'dist', 'worker', 'index.js')} (${edgeHostOrigin})`,
+);
 console.log(
   `   - Vercel Prebuilt SSR Output : ${path.join(rootDir, 'packages', 'consumer', '.vercel', 'output')}`,
 );

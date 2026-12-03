@@ -7,18 +7,18 @@
     "build": "modern build"
   },
   "dependencies": {
-    "@modern-js/runtime": "0.0.0-canary-20261201051401",
-    "@module-federation/bridge-react": "0.0.0-feat-enhanced-runtime-unification-20261124090002",
-    "@module-federation/enhanced": "0.0.0-feat-enhanced-runtime-unification-20261124090002",
+    "@modern-js/runtime": "file:../../vendor/modern-js-runtime.tgz",
+    "@module-federation/bridge-react": "https://pkg.pr.new/module-federation/core/@module-federation/bridge-react@fafec36",
+    "@module-federation/enhanced": "https://pkg.pr.new/module-federation/core/@module-federation/enhanced@fafec36",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@modern-js/app-tools": "0.0.0-canary-20261201051401",
     "@modern-js/tsconfig": "0.0.0-canary-20261201051401",
-    "@types/node": "^22",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "typescript": "^5.8.3"
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
   }
 }
