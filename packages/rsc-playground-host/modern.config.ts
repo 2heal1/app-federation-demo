@@ -61,9 +61,9 @@ export default defineConfig({
       },
       runtimePlugins: ['./src/edge-manifest-plugin.ts'],
       shared: {
-        react: { singleton: true },
-        'react-dom': { singleton: true },
-        'react-dom/client': { singleton: true },
+        react: { singleton: true, requiredVersion: '^19.0.0' },
+        'react-dom': { singleton: true, requiredVersion: '^19.0.0' },
+        'react-dom/client': { singleton: true, requiredVersion: '^19.0.0' },
       },
     },
   },
