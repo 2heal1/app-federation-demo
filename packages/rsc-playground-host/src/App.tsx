@@ -58,15 +58,12 @@ export default function App() {
   const req = getRequest();
   const productVersion =
     req.headers.get('x-demo-product-version') === 'v2' ? 'v2' : 'v1';
-  const reviewVersion =
-    req.headers.get('x-demo-review-version') === 'v2' ? 'v2' : 'v1';
   const delayMs = Number(req.headers.get('x-demo-delay-ms') || '0') || 0;
   const cacheEpoch = Number(req.headers.get('x-demo-cache-epoch') || '1') || 1;
   const hostColo = req.headers.get('x-edge-host-colo') || 'EDGE';
 
   const initialState: DemoControlState = {
     productVersion,
-    reviewVersion,
     delayMs,
     cacheEpoch,
   };
@@ -83,7 +80,7 @@ export default function App() {
         gridTemplateColumns: '250px minmax(0, 1fr)',
       }}
     >
-      {/* Left Playground Sidebar (1:1 vinext App Router Playground style) */}
+      {/* Left Playground Sidebar */}
       <aside
         style={{
           borderRight: '1px solid #1f1f23',
@@ -150,7 +147,7 @@ export default function App() {
             /cached-components (RSC Host)
           </a>
           <a
-            href={CLASSIC_HOST_ORIGIN}
+            href={`${CLASSIC_HOST_ORIGIN}/?sync=1`}
             style={{
               padding: '8px 10px',
               borderRadius: '8px',
@@ -159,7 +156,7 @@ export default function App() {
               fontSize: '13px',
             }}
           >
-            Classic Non-RSC Host (Mixed) ↗
+            Non-RSC Host → RSC Service ↗
           </a>
         </nav>
 
@@ -206,9 +203,13 @@ export default function App() {
           }}
         >
           <div style={{ color: '#e4e4e7', fontWeight: 600, marginBottom: '4px' }}>
-            Why MF Service App RSC?
+            MF Edge RSC vs vinext Monolith
           </div>
-          Unlike monolith RSC (vinext / Next.js), <code style={{ color: '#67e8f9' }}>&lt;ProductList&gt;</code> runs on its own Cloudflare Worker. Switch <strong>v1 ↔ v2</strong> in the Control Plane and hit Refresh — Host never rebuilds or redeploys.
+          Same edge speed via Cloudflare 0-hop Service Binding — plus{' '}
+          <strong>independent Worker deploys</strong> (hot-swap{' '}
+          <code style={{ color: '#67e8f9' }}>v1 ↔ v2</code> without redeploying
+          Host), <strong>zero nodejs_compat</strong>, and{' '}
+          <strong>Non-RSC Host consumption</strong>.
         </div>
       </aside>
 
@@ -224,7 +225,6 @@ export default function App() {
           gap: '20px',
         }}
       >
-        {/* Top URL Breadcrumb Bar */}
         <div
           style={{
             display: 'flex',
@@ -277,13 +277,14 @@ export default function App() {
                   lineHeight: 1.6,
                 }}
               >
-                This page is rendered by an <strong>Edge RSC Host Worker</strong> consuming an independently deployed{' '}
-                <strong>Edge RSC Service App Worker</strong> over Cloudflare 0-hop Service Binding. Server Component code stays 100% on the Producer Worker (0 bytes in browser), while interactive{' '}
-                <code style={{ color: '#e4e4e7' }}>&quot;use client&quot;</code> cards reuse Host&apos;s React 19 singleton via Module Federation.
+                Rendered on the nearest Cloudflare Edge Node (<strong>{hostColo}</strong>) by an{' '}
+                <strong>Edge RSC Host Worker</strong> consuming an independently deployed{' '}
+                <strong>Edge RSC Service App Worker</strong> over 0-hop Service Binding. Server Component code stays 100% on the Producer Worker (0 bytes in browser), while interactive{' '}
+                <code style={{ color: '#e4e4e7' }}>&quot;use client&quot;</code> cards share Host&apos;s React 19 singleton via Module Federation.
               </p>
             </div>
 
-            <Boundary label="page.tsx (Server Component · Dynamic KV Version Pointer)">
+            <Boundary label="page.tsx (Server Component · Dynamic Version Pointer)">
               <ControlPlaneAndProductSlot
                 initialState={initialState}
                 hostColo={hostColo}

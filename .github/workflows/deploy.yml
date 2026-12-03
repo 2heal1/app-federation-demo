@@ -68,13 +68,7 @@ jobs:
           pnpm --filter @demo/rsc-products run deploy:v1
           pnpm --filter @demo/rsc-products run deploy:v2
 
-      - name: Deploy Classic SSR Reviews Producer to Cloudflare Workers
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: pnpm --filter @demo/ssr-reviews run deploy
-
-      - name: Deploy Edge RSC Host & Classic Non-RSC Mixed Host to Cloudflare Workers
+      - name: Deploy Edge RSC Host & Non-RSC Host to Cloudflare Workers
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -115,13 +109,13 @@ jobs:
           curl -fsS "${DEMO_VERCEL_ORIGIN}/weather/overview" | grep -o "Hangzhou" | head -n 1
           echo "=== 8. Vercel Consumer Layer-2 Nested Remote SSR (/weather/wind) ==="
           curl -fsS "${DEMO_VERCEL_ORIGIN}/weather/wind" | grep -o "WindApplication" | head -n 1
-          echo "=== 9. RSC Products v1/v2 & Classic SSR Reviews Manifests + CORS ==="
+          echo "=== 9. RSC Products v1/v2 Manifests + CORS ==="
           curl -fsSI "${DEMO_RSC_PRODUCTS_V1_ORIGIN}/mf-manifest.json" | grep -i "access-control-allow-origin"
           curl -fsSI "${DEMO_RSC_PRODUCTS_V2_ORIGIN}/mf-manifest.json" | grep -i "access-control-allow-origin"
-          curl -fsSI "${DEMO_SSR_REVIEWS_ORIGIN}/mf-manifest.json" | grep -i "access-control-allow-origin"
           echo "=== 10. Edge RSC Host (/cached-components) ==="
           curl -fsS "${DEMO_RSC_HOST_ORIGIN}/cached-components" | grep -q "Aero Knit Top"
-          echo "=== 11. Classic Non-RSC Host (Mixed RSC + Classic SSR Service Apps) ==="
-          curl -fsS "${DEMO_CLASSIC_HOST_ORIGIN}/" | tee /tmp/classic-host.out | grep -q "Aero Knit Top"
-          grep -q "Customer Reviews" /tmp/classic-host.out
-          echo "✅ All Cloudflare Edge Workers (SSR + RSC) & Vercel SSR smoke checks passed!"
+          echo "=== 11. Non-RSC Host consuming Edge RSC Service App ==="
+          curl -fsS "${DEMO_CLASSIC_HOST_ORIGIN}/" | grep -q "Aero Knit Top"
+          echo "=== 12. Edge vs Center Speed Compare Endpoint ==="
+          curl -fsS "${DEMO_RSC_HOST_ORIGIN}/_edge/compare" | grep -q "edgeRsc"
+          echo "✅ All Cloudflare Edge RSC Workers & Vercel SSR smoke checks passed!"

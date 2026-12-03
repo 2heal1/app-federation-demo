@@ -249,7 +249,7 @@ run('pnpm', ['--filter', '@demo/edge-host', 'build'], {
 });
 writeEdgeAssetsIgnore(path.join(rootDir, 'packages', 'edge-host', 'dist'));
 
-// 7. Build Edge RSC Service App Demo (v1 + v2 RSC Products, Classic SSR Reviews, RSC Host, Classic Non-RSC Host)
+// 7. Build Edge RSC Service App Demo (v1 + v2 RSC Products, RSC Host, Non-RSC Host)
 for (const [version, origin] of [
   ['v1', rscProductsV1Origin],
   ['v2', rscProductsV2Origin],
@@ -294,22 +294,10 @@ for (const [version, origin] of [
   console.log(`✓ Verified zero server code leak in rsc-products-${version} browser bundles`);
 }
 
-fs.rmSync(
-  path.join(rootDir, 'packages', 'ssr-reviews', 'node_modules', '.modern-js'),
-  { recursive: true, force: true },
-);
-run('pnpm', ['--filter', '@demo/ssr-reviews', 'build'], {
-  env: {
-    DEMO_SSR_REVIEWS_ORIGIN: ssrReviewsOrigin,
-  },
-});
-writeEdgeAssetsIgnore(path.join(rootDir, 'packages', 'ssr-reviews', 'dist'));
-
 run('pnpm', ['--filter', '@demo/rsc-playground-host', 'build'], {
   env: {
     DEMO_RSC_PRODUCTS_V1_ORIGIN: rscProductsV1Origin,
     DEMO_RSC_PRODUCTS_V2_ORIGIN: rscProductsV2Origin,
-    DEMO_SSR_REVIEWS_ORIGIN: ssrReviewsOrigin,
     DEMO_CLASSIC_HOST_ORIGIN: classicHostOrigin,
   },
 });
@@ -321,7 +309,6 @@ run('pnpm', ['--filter', '@demo/classic-mixed-host', 'build'], {
   env: {
     DEMO_RSC_PRODUCTS_V1_ORIGIN: rscProductsV1Origin,
     DEMO_RSC_PRODUCTS_V2_ORIGIN: rscProductsV2Origin,
-    DEMO_SSR_REVIEWS_ORIGIN: ssrReviewsOrigin,
     DEMO_RSC_HOST_ORIGIN: rscHostOrigin,
   },
 });
@@ -344,13 +331,10 @@ console.log(
   `   - Cloudflare RSC Products v2 : ${rscProductsV2Origin}`,
 );
 console.log(
-  `   - Cloudflare SSR Reviews     : ${ssrReviewsOrigin}`,
-);
-console.log(
   `   - Cloudflare RSC Host        : ${rscHostOrigin}/cached-components`,
 );
 console.log(
-  `   - Cloudflare Classic Host    : ${classicHostOrigin}/`,
+  `   - Cloudflare Non-RSC Host    : ${classicHostOrigin}/`,
 );
 console.log(
   `   - Vercel Prebuilt SSR Output : ${path.join(rootDir, 'packages', 'consumer', '.vercel', 'output')}`,

@@ -10,11 +10,6 @@ const productsV2Origin = (
   'https://app-federation-rsc-products-v2.hanric-zhang.workers.dev'
 ).replace(/\/+$/, '');
 
-const reviewsOrigin = (
-  process.env.DEMO_SSR_REVIEWS_ORIGIN ||
-  'https://app-federation-ssr-reviews.hanric-zhang.workers.dev'
-).replace(/\/+$/, '');
-
 const classicHostOrigin = (
   process.env.DEMO_CLASSIC_HOST_ORIGIN ||
   'https://app-federation-classic-host.hanric-zhang.workers.dev'
@@ -52,7 +47,6 @@ export default defineConfig({
     define: {
       'process.env.DEMO_RSC_PRODUCTS_V1_ORIGIN': JSON.stringify(productsV1Origin),
       'process.env.DEMO_RSC_PRODUCTS_V2_ORIGIN': JSON.stringify(productsV2Origin),
-      'process.env.DEMO_SSR_REVIEWS_ORIGIN': JSON.stringify(reviewsOrigin),
       'process.env.DEMO_CLASSIC_HOST_ORIGIN': JSON.stringify(classicHostOrigin),
     },
   },
@@ -64,7 +58,6 @@ export default defineConfig({
       remotes: {
         rsc_products_v1: `rsc_products_v1@${productsV1Origin}/mf-manifest.json`,
         rsc_products_v2: `rsc_products_v2@${productsV2Origin}/mf-manifest.json`,
-        ssr_reviews: `ssr_reviews@${reviewsOrigin}/mf-manifest.json`,
       },
       runtimePlugins: ['./src/edge-manifest-plugin.ts'],
       shared: {
