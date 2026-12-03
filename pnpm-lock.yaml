@@ -1198,7 +1198,7 @@ packages:
     engines: {node: '>=20'}
 
   '@modern-js/render@file:vendor/modern-js-render.tgz':
-    resolution: {integrity: sha512-q+1YMCLMPvCRdOWjuk3ip+qvjJcRe1mSseND3H8czUKLOal6sboIN1eIcE67aR/pwmacOq2k8dlM0oT3Nrb4Qg==, tarball: file:vendor/modern-js-render.tgz}
+    resolution: {integrity: sha512-91Ho16Bx7Z1cJPT6LDa0TRkezFTrun8tZkR5OQKkWNufQ81RLr3dB3leDmrf5qSfTJNKGxKYhyRBkOQb5sgagQ==, tarball: file:vendor/modern-js-render.tgz}
     version: 3.14.0
     peerDependencies:
       react: '>=18.3.1'

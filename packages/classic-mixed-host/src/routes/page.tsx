@@ -519,7 +519,7 @@ export default function ClassicMixedHostPage() {
           <div style={{ fontSize: '13px', fontWeight: 600, color: '#e4e4e7' }}>
             Slot 2 · Remote Classic Non-RSC Streaming SSR Service App (<code style={{ color: '#fcd34d' }}>{reviewRemoteId}</code>)
           </div>
-          <ReactRemote id={reviewRemoteId} memoryRoute={{ entryPath: `/${initial.reviewVersion}` }} />
+          <ReactRemote id={reviewRemoteId} memoryRoute={{ entryPath: '/' }} />
         </section>
 
         {/* Slot 3: Post-Render On-Demand Remote RSC Mount (Impossible in Standard Monolith RSC) */}
