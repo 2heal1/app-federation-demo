@@ -30,11 +30,20 @@
       "@modern-js/app-tools": "file:./vendor/modern-js-app-tools.tgz",
       "@modern-js/plugin-module-federation": "file:./vendor/modern-js-plugin-module-federation.tgz",
       "@module-federation/bridge-react": "file:./vendor/mf-bridge-react.tgz",
+      "@module-federation/bridge-shared": "https://pkg.pr.new/module-federation/core/@module-federation/bridge-shared@5e21103",
       "@module-federation/enhanced": "https://pkg.pr.new/module-federation/core/@module-federation/enhanced@5e21103",
-      "@module-federation/sdk": "https://pkg.pr.new/module-federation/core/@module-federation/sdk@5e21103",
-      "@module-federation/rsbuild-plugin": "https://pkg.pr.new/module-federation/core/@module-federation/rsbuild-plugin@5e21103",
+      "@module-federation/error-codes": "https://pkg.pr.new/module-federation/core/@module-federation/error-codes@5e21103",
+      "@module-federation/inject-external-runtime-core-plugin": "https://pkg.pr.new/module-federation/core/@module-federation/inject-external-runtime-core-plugin@5e21103",
+      "@module-federation/managers": "https://pkg.pr.new/module-federation/core/@module-federation/managers@5e21103",
+      "@module-federation/manifest": "https://pkg.pr.new/module-federation/core/@module-federation/manifest@5e21103",
       "@module-federation/node": "https://pkg.pr.new/module-federation/core/@module-federation/node@5e21103",
-      "@module-federation/runtime-tools": "https://pkg.pr.new/module-federation/core/@module-federation/runtime-tools@5e21103"
+      "@module-federation/rsbuild-plugin": "https://pkg.pr.new/module-federation/core/@module-federation/rsbuild-plugin@5e21103",
+      "@module-federation/rspack": "https://pkg.pr.new/module-federation/core/@module-federation/rspack@5e21103",
+      "@module-federation/runtime": "https://pkg.pr.new/module-federation/core/@module-federation/runtime@5e21103",
+      "@module-federation/runtime-core": "https://pkg.pr.new/module-federation/core/@module-federation/runtime-core@5e21103",
+      "@module-federation/runtime-tools": "https://pkg.pr.new/module-federation/core/@module-federation/runtime-tools@5e21103",
+      "@module-federation/sdk": "https://pkg.pr.new/module-federation/core/@module-federation/sdk@5e21103",
+      "@module-federation/webpack-bundler-runtime": "https://pkg.pr.new/module-federation/core/@module-federation/webpack-bundler-runtime@5e21103"
     },
     "onlyBuiltDependencies": [
       "@swc/core",

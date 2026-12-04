@@ -26,6 +26,7 @@ export default defineConfig({
   },
   output: {
     assetPrefix: `${producerOrigin}/`,
+    polyfill: 'off',
     distPath: {
       root: `dist-${version}`,
     },
@@ -52,6 +53,9 @@ export default defineConfig({
         react: { singleton: true, requiredVersion: '^19.0.0' },
         'react-dom': { singleton: true, requiredVersion: '^19.0.0' },
         'react-dom/client': { singleton: true, requiredVersion: '^19.0.0' },
+      },
+      experiments: {
+        externalRuntime: true,
       },
     },
     serviceProvider: {

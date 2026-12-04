@@ -39,6 +39,7 @@ export default defineConfig({
   },
   output: {
     assetPrefix: '/',
+    polyfill: 'off',
   },
   performance: {
     buildCache: false,
@@ -64,6 +65,9 @@ export default defineConfig({
         react: { singleton: true, requiredVersion: '^19.0.0' },
         'react-dom': { singleton: true, requiredVersion: '^19.0.0' },
         'react-dom/client': { singleton: true, requiredVersion: '^19.0.0' },
+      },
+      experiments: {
+        provideExternalRuntime: true,
       },
     },
   },
